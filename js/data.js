@@ -244,18 +244,20 @@ KF.kakobuyUrl = (sourceUrl) => {
  const L = KF.listing(sourceUrl);
  const enc = encodeURIComponent(L.url);
  if (L.channel === "weidian" && L.id) {
- return `https://www.kakobuy.com/item/details?url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D${L.id}&affcode=${KF.invite.kakobuy}`;
+ return `https://item2.kakobuy.com/item/details?url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D${L.id}&affcode=${KF.invite.kakobuy}`;
  }
- return `https://www.kakobuy.com/item/details?url=${enc}&affcode=${KF.invite.kakobuy}`;
+ return `https://item2.kakobuy.com/item/details?url=${enc}&affcode=${KF.invite.kakobuy}`;
 };
 
 KF.catLabel = (slug) => (KF.categories.find((c) => c.slug === slug) || { label: slug || "Find" }).label;
+
+KF.itemName = (p) => String((p && p.title) || "").replace(/\s+/g, " ").trim().slice(0, 100);
 
 KF.gaItem = (p) => {
  if (!p) return [];
  return [{
  item_id: String(p.id),
- item_name: p.title || "",
+ item_name: KF.itemName(p),
  item_category: p.category || "",
  price: Number(p.price) || 0,
  quantity: 1,

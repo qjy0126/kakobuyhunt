@@ -175,7 +175,7 @@
  KF.track("buy_kakobuy", {
  agent: "kakobuy",
  item_id: String(item.id),
- item_name: item.title || "",
+ item_name: KF.itemName(item),
  currency: "USD",
  value: Number(item.price) || 0,
  items: KF.gaItem(item),
@@ -188,6 +188,46 @@
  link_url: href,
  page_path: location.pathname,
  });
+ }
+ return;
+ }
+ const card = e.target.closest("a.product-card");
+ if (card) {
+ const id = card.getAttribute("data-id") || "";
+ const picked = (KF.products || []).find((p) => String(p.id) === String(id));
+ if (picked) {
+ KF.track("select_item", {
+ item_id: String(picked.id),
+ item_name: KF.itemName(picked),
+ item_list_name: document.body.dataset.page || "",
+ items: KF.gaItem(picked),
+ });
+ }
+ }
+ const out = e.target.closest("a[href]");
+ if (out) {
+ let url;
+ try { url = new URL(out.href, location.href); } catch (_) { url = null; }
+ if (url && url.origin !== location.origin && (url.protocol === "http:" || url.protocol === "https:")) {
+ const params = {
+ event_category: "outbound",
+ event_label: (out.textContent || out.getAttribute("aria-label") || "link").trim().slice(0, 80),
+ link_url: out.href,
+ link_domain: url.hostname,
+ outbound: true,
+ page_path: location.pathname,
+ };
+ const id = document.body.dataset.itemId || out.dataset.buy || "";
+ const item = id ? (KF.products || []).find((p) => String(p.id) === String(id)) : null;
+ if (item) {
+ params.item_id = String(item.id);
+ params.item_name = KF.itemName(item);
+ params.currency = "USD";
+ params.value = Number(item.price) || 0;
+ params.items = KF.gaItem(item);
+ }
+ KF.track("click", params);
+ KF.track("outbound_click", params);
  }
  }
  });

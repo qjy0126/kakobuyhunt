@@ -1,15 +1,19 @@
-/* Firebase web app: kakobuywebsite — Analytics via GA4 measurementId */
+/* kakobuyhunt — Firebase Analytics / GA4 (kakobuywebsite) */
 (function () {
-  var MEASUREMENT_ID = "G-WLHKQTYR6W";
-  window.KF_FIREBASE = {
+  var firebaseConfig = {
     apiKey: "AIzaSyCjVTTHt-nDqR3bPYLQKV45F41tVpTOxBk",
     authDomain: "kakobuywebsite.firebaseapp.com",
     projectId: "kakobuywebsite",
     storageBucket: "kakobuywebsite.firebasestorage.app",
     messagingSenderId: "588401556889",
     appId: "1:588401556889:web:c2c00f81c13be52161a708",
-    measurementId: MEASUREMENT_ID,
+    measurementId: "G-WLHKQTYR6W",
   };
+
+  var MEASUREMENT_ID = firebaseConfig.measurementId;
+  window.KF_FIREBASE = firebaseConfig;
+  window.KF = window.KF || {};
+  window.KF.analyticsId = MEASUREMENT_ID;
 
   window.dataLayer = window.dataLayer || [];
   function gtag() {
@@ -17,10 +21,26 @@
   }
   window.gtag = window.gtag || gtag;
   gtag("js", new Date());
-  gtag("config", MEASUREMENT_ID);
+  gtag("config", MEASUREMENT_ID, {
+    send_page_view: true,
+    cookie_flags: "SameSite=None;Secure",
+  });
 
   var s = document.createElement("script");
   s.async = true;
   s.src = "https://www.googletagmanager.com/gtag/js?id=" + MEASUREMENT_ID;
   document.head.appendChild(s);
+
+  var mod = document.createElement("script");
+  mod.type = "module";
+  mod.textContent =
+    'import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";\n' +
+    'import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js";\n' +
+    "const firebaseConfig = " +
+    JSON.stringify(firebaseConfig) +
+    ";\n" +
+    "const app = initializeApp(firebaseConfig);\n" +
+    "window.KF.firebaseApp = app;\n" +
+    "window.KF.firebaseAnalytics = getAnalytics(app);\n";
+  document.head.appendChild(mod);
 })();

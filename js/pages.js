@@ -217,7 +217,13 @@
  fill("interest-grid", interest.map(KF.ui.productCard).join(""));
  const interestHead = $("#interest-head");
  if (interestHead) interestHead.hidden = interest.length === 0;
- KF.track("view_item", { currency: "USD", value: Number(item.price) || 0, items: KF.gaItem(item) });
+ KF.track("view_item", {
+ item_id: String(item.id),
+ item_name: KF.itemName(item),
+ currency: "USD",
+ value: Number(item.price) || 0,
+ items: KF.gaItem(item),
+ });
  }
 
  function ensureItemPromo() {

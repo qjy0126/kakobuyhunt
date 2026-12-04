@@ -117,11 +117,11 @@ def kakobuy_url(source_url: str) -> str:
     if weidian or "weidian.com" in url.lower():
         if weidian:
             return (
-                "https://www.kakobuy.com/item/details?url="
+                "https://item2.kakobuy.com/item/details?url="
                 f"https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D{weidian.group(1)}"
                 f"&affcode={AFF}"
             )
-    return f"https://www.kakobuy.com/item/details?url={quote(url, safe='')}&affcode={AFF}"
+    return f"https://item2.kakobuy.com/item/details?url={quote(url, safe='')}&affcode={AFF}"
 
 
 def wipe_generated(dir_path: Path) -> None:
