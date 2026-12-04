@@ -13,12 +13,31 @@ KF.site = {
  editor: "kakobuyhunt",
 };
 
+KF.productImgCdn = "https://kakobuyqcsheets.com/";
+KF.useRemoteProducts = !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+
 KF.asset = (path) => {
  const s = String(path || "");
  if (!s || /^https?:\/\//i.test(s)) return s;
  const clean = s.replace(/^\.\//, "").replace(/^\//, "");
+ if (KF.useRemoteProducts && /^img\/products\//i.test(clean)) {
+  return KF.productImgCdn + clean;
+ }
  return "/" + clean;
 };
+
+(function rewriteProductImgs() {
+ if (!KF.useRemoteProducts) return;
+ const fix = (img) => {
+  const raw = img.getAttribute("src") || "";
+  const m = raw.match(/img\/products\/[^?#]+/i);
+  if (!m || /^https?:\/\//i.test(raw)) return;
+  img.src = KF.productImgCdn + m[0];
+ };
+ const run = () => document.querySelectorAll('img[src*="img/products/"]').forEach(fix);
+ if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+ else run();
+})();
 
 KF.slugify = (text) => String(text || "")
  .toLowerCase()
